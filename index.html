@@ -4,19 +4,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PayNexa - Retailer Portal</title>
+<title>PayNexa Retailer Portal</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#eef3ff;color:#172554}
-header{background:#123b83;color:white;padding:20px;text-align:center}
-header h1{margin:0;font-size:30px}
-main{max-width:420px;margin:35px auto;padding:25px;background:white;border-radius:14px;box-shadow:0 5px 20px #0002}
-h2{text-align:center;color:#123b83}
-input,select{width:100%;padding:13px;margin:9px 0;border:1px solid #ccd5e5;border-radius:7px;font-size:15px}
-button{width:100%;padding:13px;background:#1257b8;color:white;border:0;border-radius:7px;font-size:16px;cursor:pointer;margin-top:10px}
-.switch{text-align:center;margin-top:18px}
-.switch a{color:#1257b8;cursor:pointer}
-.note{text-align:center;color:#64748b;font-size:13px}
+body{margin:0;font-family:Arial;background:#eef3ff;color:#172554}
+header{background:#123b83;color:white;padding:18px;text-align:center}
+header h1{margin:0}
+main{max-width:850px;margin:25px auto;padding:18px}
+.card{background:white;padding:20px;margin:15px 0;border-radius:12px;box-shadow:0 3px 12px #0001}
+input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd5e5;border-radius:7px}
+button{padding:12px;background:#1257b8;color:white;border:0;border-radius:7px;cursor:pointer;margin:5px}
+.full{width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{background:#e8f0ff;padding:18px;border-radius:10px;text-align:center}
+.tile h3{margin:5px}
+a{color:#1257b8;cursor:pointer}
+small{color:#64748b}
+table{width:100%;border-collapse:collapse}
+td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
 </style>
 </head>
 <body>
@@ -25,39 +30,102 @@ button{width:100%;padding:13px;background:#1257b8;color:white;border:0;border-ra
 <p>Your Digital Recharge Platform</p>
 </header>
 <main>
-<section id="login">
+<section id="login" class="card">
 <h2>Retailer Login</h2>
-<input id="loginMobile" type="tel" placeholder="Mobile Number">
+<input id="loginMobile" placeholder="Mobile Number" maxlength="10">
 <input id="loginPassword" type="password" placeholder="Password">
-<button onclick="login()">Login</button>
-<p class="switch">New Retailer? <a onclick="showRegister()">Register Here</a></p>
+<button class="full" onclick="login()">Login</button>
+<p>New Retailer? <a onclick="show('register')">Register Here</a></p>
 </section>
-<section id="register" style="display:none">
+
+<section id="register" class="card" style="display:none">
 <h2>Retailer Registration</h2>
-<input id="name" placeholder="Full Name">
-<input id="mobile" type="tel" placeholder="Mobile Number">
-<input id="email" type="email" placeholder="Email Address">
-<input id="shop" placeholder="Shop Name">
-<input id="password" type="password" placeholder="Create Password">
-<button onclick="register()">Register</button>
-<p class="switch">Already registered? <a onclick="showLogin()">Login Here</a></p>
+<input id="regName" placeholder="Full Name">
+<input id="regMobile" placeholder="Mobile Number" maxlength="10">
+<input id="regShop" placeholder="Shop Name">
+<input id="regPassword" type="password" placeholder="Create Password">
+<button class="full" onclick="register()">Register</button>
+<p>Already registered? <a onclick="show('login')">Login Here</a></p>
 </section>
-<p class="note">PayNexa Demo Portal | No real transactions</p>
+
+<section id="dashboard" style="display:none">
+<div class="card">
+<h2>Welcome, <span id="retailerName">Retailer</span>!</h2>
+<p>Your PayNexa Dashboard</p>
+<button onclick="logout()">Logout</button>
+</div>
+<div class="grid">
+<div class="tile"><h3>₹5,000</h3><p>Demo Wallet</p></div>
+<div class="tile"><h3>₹0</h3><p>Today's Commission</p></div>
+<div class="tile"><h3>0</h3><p>Transactions</p></div>
+</div>
+<div class="card">
+<h2>Recharge Services</h2>
+<button onclick="show('recharge')">Mobile Recharge</button>
+<button onclick="show('recharge')">DTH Recharge</button>
+</div>
+<div class="card">
+<h2>Commission Details</h2>
+<p>Demo commission information will appear here.</p>
+</div>
+<div class="card">
+<h2>Transaction History</h2>
+<p id="history">No demo transactions yet.</p>
+</div>
+</section>
+
+<section id="recharge" class="card" style="display:none">
+<h2>Demo Recharge</h2>
+<select id="service">
+<option>Mobile Recharge</option>
+<option>DTH Recharge</option>
+</select>
+<input id="number" placeholder="Mobile / DTH Number">
+<input id="amount" type="number" placeholder="Recharge Amount">
+<button class="full" onclick="recharge()">Submit Demo Recharge</button>
+<button class="full" onclick="show('dashboard')">Back to Dashboard</button>
+<p><small>Demo only. No real recharge or payment will happen.</small></p>
+</section>
+<p style="text-align:center"><small>PayNexa Demo Portal – No real transactions</small></p>
 </main>
 <script>
-function showRegister(){
-document.getElementById('login').style.display='none';
-document.getElementById('register').style.display='block';
-}
-function showLogin(){
-document.getElementById('register').style.display='none';
-document.getElementById('login').style.display='block';
+let retailer=null;
+function show(id){
+['login','register','dashboard','recharge'].forEach(x=>{
+document.getElementById(x).style.display=x===id?'block':'none';
+});
 }
 function register(){
-alert('Demo registration only. No details have been saved.');
+let name=document.getElementById('regName').value.trim();
+let mobile=document.getElementById('regMobile').value.trim();
+let shop=document.getElementById('regShop').value.trim();
+let password=document.getElementById('regPassword').value;
+if(!name||!mobile||!shop||!password){alert('Please fill all fields');return;}
+if(!/^[0-9]{10}$/.test(mobile)){alert('Enter a valid 10 digit mobile number');return;}
+retailer={name,mobile,shop};
+alert('Demo registration successful! Now login.');
+show('login');
 }
 function login(){
-alert('PayNexa Demo Login. Secure login is coming soon.');
+let mobile=document.getElementById('loginMobile').value.trim();
+let password=document.getElementById('loginPassword').value;
+if(!mobile||!password){alert('Enter mobile number and password');return;}
+if(retailer && mobile!==retailer.mobile){alert('Use the mobile number entered during this demo registration.');return;}
+document.getElementById('retailerName').textContent=retailer?retailer.name:'Demo Retailer';
+show('dashboard');
+}
+function logout(){
+retailer=null;
+show('login');
+}
+function recharge(){
+let number=document.getElementById('number').value.trim();
+let amount=Number(document.getElementById('amount').value);
+if(!number||!amount||amount<=0){alert('Enter number and valid amount');return;}
+document.getElementById('history').textContent=
+document.getElementById('service').value+' | '+number+' | ₹'+amount+' | Demo only';
+alert('Demo request created. No real recharge was made.');
+show('dashboard');
 }
 </script>
 </body>
