@@ -1,53 +1,64 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PayNexa - Retailer Recharge Portal</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            text-align: center;
-        }
-        header {
-            background: #123b75;
-            color: white;
-            padding: 25px;
-        }
-        h1 { margin: 0; }
-        .container {
-            background: white;
-            max-width: 650px;
-            margin: 50px auto;
-            padding: 35px 20px;
-            border-radius: 12px;
-        }
-        button {
-            background: #087bdb;
-            color: white;
-            border: 0;
-            padding: 13px 25px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PayNexa - Retailer Portal</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#eef3ff;color:#172554}
+header{background:#123b83;color:white;padding:20px;text-align:center}
+header h1{margin:0;font-size:30px}
+main{max-width:420px;margin:35px auto;padding:25px;background:white;border-radius:14px;box-shadow:0 5px 20px #0002}
+h2{text-align:center;color:#123b83}
+input,select{width:100%;padding:13px;margin:9px 0;border:1px solid #ccd5e5;border-radius:7px;font-size:15px}
+button{width:100%;padding:13px;background:#1257b8;color:white;border:0;border-radius:7px;font-size:16px;cursor:pointer;margin-top:10px}
+.switch{text-align:center;margin-top:18px}
+.switch a{color:#1257b8;cursor:pointer}
+.note{text-align:center;color:#64748b;font-size:13px}
+</style>
 </head>
 <body>
-    <header>
-        <h1>PayNexa</h1>
-        <p>Retailer Recharge Portal</p>
-    </header>
-
-    <div class="container">
-        <h2>Welcome to PayNexa</h2>
-        <p>Your Digital Recharge Platform</p>
-        <p>Mobile Recharge | DTH Recharge | Retailer Services</p>
-        <button onclick="alert('PayNexa Demo Portal')">
-            Get Started
-        </button>
-        <p>Coming Soon...</p>
-    </div>
+<header>
+<h1>PayNexa</h1>
+<p>Your Digital Recharge Platform</p>
+</header>
+<main>
+<section id="login">
+<h2>Retailer Login</h2>
+<input id="loginMobile" type="tel" placeholder="Mobile Number">
+<input id="loginPassword" type="password" placeholder="Password">
+<button onclick="login()">Login</button>
+<p class="switch">New Retailer? <a onclick="showRegister()">Register Here</a></p>
+</section>
+<section id="register" style="display:none">
+<h2>Retailer Registration</h2>
+<input id="name" placeholder="Full Name">
+<input id="mobile" type="tel" placeholder="Mobile Number">
+<input id="email" type="email" placeholder="Email Address">
+<input id="shop" placeholder="Shop Name">
+<input id="password" type="password" placeholder="Create Password">
+<button onclick="register()">Register</button>
+<p class="switch">Already registered? <a onclick="showLogin()">Login Here</a></p>
+</section>
+<p class="note">PayNexa Demo Portal | No real transactions</p>
+</main>
+<script>
+function showRegister(){
+document.getElementById('login').style.display='none';
+document.getElementById('register').style.display='block';
+}
+function showLogin(){
+document.getElementById('register').style.display='none';
+document.getElementById('login').style.display='block';
+}
+function register(){
+alert('Demo registration only. No details have been saved.');
+}
+function login(){
+alert('PayNexa Demo Login. Secure login is coming soon.');
+}
+</script>
 </body>
 </html>
