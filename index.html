@@ -40,4 +40,22 @@ else{out='<h1>My Profile</h1><div class="panel">Account type: '+state.role+'</di
 document.getElementById('page').innerHTML=out;}
 function recharge(){const n=document.getElementById('number').value.trim(),o=document.getElementById('operator').value,a=Number(document.getElementById('amount').value);if(!n||a<10){alert('Enter a number and amount of at least ₹10.');return;}if(a>state.balance){alert('Insufficient demo wallet balance.');return;}state.balance-=a;state.commission+=a*.02;state.tx.push({number:n,operator:o,amount:a});alert('Demo recharge successful. No real recharge was made.');render();}
 function topup(){const a=Number(document.getElementById('topup').value);if(a<100){alert('Enter at least ₹100.');return;}state.balance+=a;render();}
-</script></body></html>
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://zjxsixyjzxeasawtobkm.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_WmVqdl_KcaFGPrMKlw7UYg_Gg48FFuL";
+
+const sb = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+console.log("PayNexa Supabase Connected");
+</script>
+
+</body>
+</html>
