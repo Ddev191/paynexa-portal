@@ -81,6 +81,14 @@ td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
 <option>DTH Recharge</option>
 </select>
 <input id="number" placeholder="Mobile / DTH Number">
+  
+  <select id="operator">
+<option value="">Select Operator</option>
+<option value="Jio">Jio</option>
+<option value="Airtel">Airtel</option>
+<option value="Vi">Vi</option>
+<option value="BSNL">BSNL</option>
+</select>
 <input id="amount" type="number" placeholder="Recharge Amount">
 <button class="full" onclick="recharge()">Submit Demo Recharge</button>
 <button class="full" onclick="show('dashboard')">Back to Dashboard</button>
@@ -117,16 +125,30 @@ show('dashboard');
 function logout(){
 retailer=null;
 show('login');
-}
+
 function recharge(){
 let number=document.getElementById('number').value.trim();
 let amount=Number(document.getElementById('amount').value);
-if(!number||!amount||amount<=0){alert('Enter number and valid amount');return;}
+let service=document.getElementById('service').value;
+let operator=document.getElementById('operator').value;
+
+if(!number||!amount||amount<=0){
+alert('Enter number and valid amount');
+return;
+}
+
+if(service==='Mobile Recharge' && !operator){
+alert('Please select operator');
+return;
+}
+
 document.getElementById('history').textContent=
-document.getElementById('service').value+' | '+number+' | ₹'+amount+' | Demo only';
+service+' | '+number+' | '+(operator || 'DTH')+' | ₹'+amount+' | Demo only';
+
 alert('Demo request created. No real recharge was made.');
 show('dashboard');
 }
+
 </script>
 </body>
 </html>
