@@ -17,7 +17,47 @@
 <section id="loginScreen" class="login" style="display:none"><div class="card"><a class="loginback" href="#" onclick="document.getElementById('loginScreen').style.display='none';document.getElementById('homeScreen').style.display='block';return false">← Back to Home</a><div class="brand"><span class="logo">P</span> PayNexa</div><p class="muted">RETAILER RECHARGE PORTAL · DEMO VERSION</p><h2>Welcome back</h2><p class="muted">Sign in to your PayNexa demo account.</p>
 <div class="field"><label>Username</label><input id="username" autocomplete="username" placeholder="Enter username"></div><div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter password"></div><button class="primary full" id="signInBtn" type="button">Sign In →</button>
 <div class="notice" style="margin-top:14px">Demo access only. No real payment or recharge is processed.</div><div class="demo"><button type="button" onclick="fillLogin('retailer','demo123')"><b>Retailer Login</b><br>retailer / demo123</button><button type="button" onclick="fillLogin('admin','admin123')"><b>Admin Login</b><br>admin / admin123</button></div><p id="error" style="color:#c23d50;font-size:12px"></p></div></section>
-<div id="app" class="app"><aside class="side"><h2>PayNexa</h2><div id="nav"></div></aside><main class="main"><header class="top"><b>PayNexa / <span id="crumb">Dashboard</span></b><div><span id="who"></span> &nbsp; <button class="light" onclick="logout()">Logout</button></div></header><div class="content"><div class="notice">DEMO ENVIRONMENT — All balances, commissions and transactions are simulated. No real recharge or payment is made.</div><div id="page"></div></div></main></div>
+
+<section id="registerScreen" class="login" style="display:none">
+  <div class="card">
+    <a class="loginback" href="#" onclick="document.getElementById('registerScreen').style.display='none';document.getElementById('homeScreen').style.display='block';return false">← Back to Home</a>
+
+    <div class="brand"><span class="logo">P</span> PayNexa</div>
+    <h2>Create Retailer Account</h2>
+    <p class="muted">Register for free on PayNexa.</p>
+
+    <div class="field">
+      <label>Full Name</label>
+      <input id="regName" placeholder="Enter full name">
+    </div>
+
+    <div class="field">
+      <label>Mobile Number</label>
+      <input id="regMobile" type="tel" maxlength="10" placeholder="10 digit mobile number">
+    </div>
+
+    <div class="field">
+      <label>Email</label>
+      <input id="regEmail" type="email" placeholder="Email address">
+    </div>
+
+    <div class="field">
+      <label>Shop Name</label>
+      <input id="regShop" placeholder="Enter shop name">
+    </div>
+
+    <div class="field">
+      <label>Password</label>
+      <input id="regPassword" type="password" placeholder="Create password">
+    </div>
+
+    <button class="primary full" type="button" onclick="registerRetailer()">Create Account</button>
+
+    <p id="regError" style="color:#c23d50"></p>
+  </div>
+</section>
+
+  <div id="app" class="app"><aside class="side"><h2>PayNexa</h2><div id="nav"></div></aside><main class="main"><header class="top"><b>PayNexa / <span id="crumb">Dashboard</span></b><div><span id="who"></span> &nbsp; <button class="light" onclick="logout()">Logout</button></div></header><div class="content"><div class="notice">DEMO ENVIRONMENT — All balances, commissions and transactions are simulated. No real recharge or payment is made.</div><div id="page"></div></div></main></div>
 <script>
 const state={role:'',page:'Dashboard',balance:2500,commission:0,tx:[],retailers:[{name:'Amit Kumar',user:'amit01',status:'Active'},{name:'Neha Singh',user:'neha02',status:'Active'}]};
 const menus={admin:['Dashboard','Retailers','Transactions','Wallet Management','Commission Settings','Reports','PAN Card','AEPS'],retailer:['Dashboard','New Recharge','Transactions','My Wallet','Commission','My Profile','PAN Card','AEPS']};
@@ -27,7 +67,69 @@ function login(){const u=document.getElementById('username').value.trim(),p=docu
 document.getElementById('signInBtn').addEventListener('click',login);
 document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')login();});
 function logout(){document.getElementById('app').style.display='none';document.getElementById('loginScreen').style.display='none';document.getElementById('homeScreen').style.display='block';document.getElementById('username').value='';document.getElementById('password').value='';}
-function go(p){state.page=p;render();}
+function openRegister()
+  function openRegister(){
+  document.getElementById('homeScreen').style.display='none';
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('registerScreen').style.display='grid';
+}
+
+async function registerRetailer(){
+  const name = document.getElementById('regName').value.trim();
+  const mobile = document.getElementById('regMobile').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const shop = document.getElementById('regShop').value.trim();
+  const password = document.getElementById('regPassword').value;
+  const error = document.getElementById('regError');
+
+  if(!name || !mobile || !email || !shop || !password){
+    error.textContent = 'Please fill all fields.';
+    return;
+  }
+
+  if(!/^[6-9]\d{9}$/.test(mobile)){
+    error.textContent = 'Enter a valid 10 digit mobile number.';
+    return;
+  }
+
+  if(password.length < 8){
+    error.textContent = 'Password must be at least 8 characters.';
+    return;
+  }
+
+  error.textContent = 'Form verified. Supabase connection pending.';
+}
+async function registerRetailer(){
+  const name = document.getElementById('regName').value.trim();
+  const mobile = document.getElementById('regMobile').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const shop = document.getElementById('regShop').value.trim();
+  const password = document.getElementById('regPassword').value;
+
+  const error = document.getElementById('regError');
+
+  if(!name || !mobile || !email || !shop || !password){
+    error.textContent = 'Please fill all fields.';
+    return;
+  }
+
+  if(!/^[6-9]\d{9}$/.test(mobile)){
+    error.textContent = 'Enter a valid 10 digit mobile number.';
+    return;
+  }
+
+  if(password.length < 8){
+    error.textContent = 'Password must be at least 8 characters.';
+    return;
+  }
+
+  error.textContent = 'Registration connection is being configured.';
+}{
+  document.getElementById('homeScreen').style.display='none';
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('registerScreen').style.display='grid';
+}
+  function go(p){state.page=p;render();}
 function money(n){return '₹ '+Number(n).toFixed(2);}
 function render(){document.getElementById('crumb').textContent=state.page;document.getElementById('nav').innerHTML=menus[state.role].map(n=>'<button class="'+(state.page===n?'active':'')+'" onclick="go(&quot;'+n+'&quot;)">'+n+'</button>').join('');let out='';
 if(state.page==='Dashboard'){out='<h1>'+ (state.role==='admin'?'Admin':'Retailer')+' Dashboard</h1><div class="grid"><div class="stat"><small>Demo Wallet Balance</small><strong>'+money(state.balance)+'</strong></div><div class="stat"><small>Total Transactions</small><strong>'+state.tx.length+'</strong></div><div class="stat"><small>Commission</small><strong>'+money(state.commission)+'</strong></div><div class="stat"><small>Account</small><strong>'+state.role.toUpperCase()+'</strong></div></div><div class="panel"><h3>Quick Actions</h3><div class="actions"><button class="primary" onclick="go(&quot;'+(state.role==='admin'?'Retailers':'New Recharge')+'&quot;)">'+(state.role==='admin'?'Manage Retailers':'New Recharge')+'</button><button class="light" onclick="go(&quot;Transactions&quot;)">View Transactions</button></div></div>';}
